@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Балаган — Организация детских праздников в г. Казань</title>
+  <meta name="description" content="Организация детских праздников в Казани. Аниматоры, шоу-программы, мастер-классы, новогодние события, аренда площадок. С заботой к детям и удобством для родителей." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f7f9ff;
+      --white: #ffffff;
+      --ink: #212529;
+      --muted: #6b7a90;
+      --pink: #ff6db3;
+      --pink-2: #ff9ad0;
+      --blue: #6fd3ff;
+      --blue-2: #3fb7ff;
+      --violet: #b685ff;
+      --mint: #b7f1ff;
+      --radius: 18px;
+      --radius-lg: 28px;
+      --shadow: 0 10px 24px rgba(33, 37, 41, .08);
+      --shadow-lg: 0 20px 40px rgba(33, 37, 41, .12);
+      --maxw: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--ink);
+      background: linear-gradient(180deg, #ffeafa 0%, #f2f9ff 45%, #ffffff 100%);
+      background-attachment: fixed;
+    }
+
+    /* Утилиты */
+    .container { max-width: var(--maxw); padding: 0 20px; margin: 0 auto; }
+    .btn { display: inline-block; padding: 14px 22px; border-radius: 999px; font-weight: 700; text-decoration: none; }
+    .btn--primary { background: linear-gradient(90deg, var(--pink), var(--blue-2)); color: #fff; box-shadow: var(--shadow); }
+    .btn--ghost { background: #fff; color: var(--ink); border: 2px solid #eef2ff; }
+    .tag { font-weight: 700; font-size: 12px; letter-spacing: .04em; padding: 8px 12px; border-radius: 999px; background: #fff; color: var(--muted); box-shadow: var(--shadow); }
+    .pill { border-radius: 999px; background: #fff; padding: 6px 12px; box-shadow: var(--shadow); }
+
+    header.site-header { position: sticky; top: 0; z-index: 50; backdrop-filter: saturate(1.2) blur(8px); background: rgba(255,255,255,.7); border-bottom: 1px solid rgba(0,0,0,.04); }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 70px; }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 900; }
+    .logo-mark { width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg, var(--blue), var(--pink)); box-shadow: 0 6px 14px rgba(63,183,255,.35); }
+    .menu { display: flex; gap: 18px; align-items: center; }
+    .menu a { color: #2b2f36; text-decoration: none; font-weight: 600; opacity: .9; }
+    .menu a:hover { opacity: 1; }
+
+    /* Hero */
+    .hero { position: relative; padding: 56px 0 96px; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; }
+    .hero h1 { font-family: Nunito, Inter, sans-serif; font-size: clamp(34px, 5vw, 62px); line-height: 1.05; margin: 0 0 18px; letter-spacing: -0.02em; }
+    .hero p { font-size: 18px; color: var(--muted); max-width: 640px; }
+    .hero-cta { margin-top: 28px; display: flex; gap: 14px; flex-wrap: wrap; }
+    .hero-card { background: #fff; border-radius: var(--radius-lg); padding: 16px; box-shadow: var(--shadow-lg); transform: rotate(-2deg); }
+    .hero-art { position: relative; height: 520px; border-radius: var(--radius-lg); background: radial-gradient(120% 120% at 70% 10%, rgba(111,211,255,.35), rgba(255,109,179,.22)), #fff; box-shadow: var(--shadow-lg); overflow: hidden; }
+    .hero-art::after { content: ""; position: absolute; inset: -40px; background: url('6.png') center/cover no-repeat; mix-blend-mode: multiply; opacity: .7; }
+
+    /* Секция «Мы — фанаты своего дела!» (услуги) */
+    .section { padding: 80px 0; position: relative; }
+    .section h2 { font-family: Nunito, Inter, sans-serif; font-weight: 900; font-size: clamp(26px, 3.8vw, 40px); margin: 0 0 24px; letter-spacing: -0.01em; }
+    .section .lead { color: var(--muted); max-width: 760px; }
+
+    .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .card { background: #fff; border-radius: 18px; padding: 18px; box-shadow: var(--shadow); display: grid; gap: 10px; min-height: 160px; }
+    .card h3 { margin: 0; font-size: 16px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .card .thumb { height: 110px; border-radius: 12px; background: linear-gradient(120deg, #fef0ff, #e7f7ff); display: grid; place-items: center; font-weight: 800; color: #9aa7b8; }
+
+    /* FAQ */
+    .faq { background: linear-gradient(180deg, #e6f6ff 0%, #fff 100%); border-radius: 28px; padding: 28px; box-shadow: var(--shadow-lg); }
+    .faq details { background: #fff; border-radius: 14px; padding: 14px 18px; box-shadow: var(--shadow); }
+    .faq details + details { margin-top: 10px; }
+    .faq summary { cursor: pointer; font-weight: 700; }
+    .faq p { color: var(--muted); margin: 10px 0 0; }
+
+    /* Персонажи / Галерея */
+    .gallery { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+    .gallery img { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); background: #fff; }
+    .gallery .g-item { aspect-ratio: 3/4; border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); background: #fff url('https://picsum.photos/400/600?random=12') center/cover no-repeat; }
+    .gallery .g-item:nth-child(2n) { background-image: url('https://picsum.photos/400/600?random=22'); }
+    .gallery .g-item:nth-child(3n) { background-image: url('https://picsum.photos/400/600?random=32'); }
+    .gallery .g-item:nth-child(4n) { background-image: url('https://picsum.photos/400/600?random=42'); }
+
+    /* Отзывы (скриншоты чатов под iOS-стилем) */
+    .reviews { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .phone { background: #111; color: #fff; border-radius: 24px; padding: 12px; box-shadow: var(--shadow-lg); }
+    .phone .screen { background: #fefefe; border-radius: 18px; height: 360px; padding: 10px; overflow: hidden; }
+    .bubble { display: inline-block; padding: 8px 12px; border-radius: 14px; margin: 6px 0; max-width: 92%; }
+    .bubble.me { background: #d1f1ff; color: #123; margin-left: auto; }
+    .bubble.other { background: #f1f3f5; color: #222; }
+
+    /* Прайс-лист */
+    .pricing { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .price-card { background: #fff; border-radius: 22px; padding: 22px; box-shadow: var(--shadow); border: 3px solid rgba(111,211,255,.35); }
+    .price-card h3 { margin: 0 0 8px; font-size: 18px; }
+    .price-card .price { font-size: 28px; font-weight: 900; color: #000; margin: 14px 0; }
+    .price-card ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 14px; }
+
+    /* Доп. услуги */
+    .addons { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+    .addon { text-align: center; background: #fff; padding: 16px; border-radius: 16px; box-shadow: var(--shadow); }
+    .addon .ico { width: 46px; height: 46px; border-radius: 12px; margin: 0 auto 10px; background: linear-gradient(135deg, var(--violet), var(--blue)); box-shadow: var(--shadow); }
+    .addon small { color: var(--muted); display: block; }
+
+    /* Видео */
+    .video { background: linear-gradient(180deg, #fff 0%, #ffeafa 100%); border-radius: 28px; padding: 24px; box-shadow: var(--shadow-lg); display: grid; gap: 16px; }
+    .video .frame { aspect-ratio: 16/9; background: #000; border-radius: 16px; overflow: hidden; }
+    .video video, .video iframe { width: 100%; height: 100%; display: block; }
+
+    /* Форма */
+    .contact { background: linear-gradient(90deg, rgba(111,211,255,.25), rgba(255,109,179,.25)); border-radius: 28px; padding: 30px; box-shadow: var(--shadow-lg); }
+    .row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    input, textarea, select { width: 100%; padding: 14px 16px; border: 1.5px solid #e7ecf5; border-radius: 12px; font: inherit; background: #fff; }
+
+    footer { padding: 40px 0; color: var(--muted); font-size: 14px; }
+
+    /* Декор: конфетти */
+    .confetti { position: absolute; inset: 0; pointer-events: none; opacity: .22; background-image:
+      radial-gradient(circle at 20% 10%, var(--pink) 0 6px, transparent 7px),
+      radial-gradient(circle at 80% 20%, var(--blue-2) 0 6px, transparent 7px),
+      radial-gradient(circle at 30% 80%, var(--violet) 0 4px, transparent 5px),
+      radial-gradient(circle at 70% 70%, #ffd36d 0 5px, transparent 6px);
+      background-repeat: no-repeat; background-size: 100% 100%;
+    }
+
+    /* Адаптив */
+    @media (max-width: 1100px) {
+      .cards { grid-template-columns: repeat(3, 1fr); }
+      .gallery { grid-template-columns: repeat(4, 1fr); }
+      .reviews { grid-template-columns: repeat(3, 1fr); }
+      .addons { grid-template-columns: repeat(4, 1fr); }
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-art { height: 420px; }
+    }
+    @media (max-width: 780px) {
+      .cards { grid-template-columns: repeat(2, 1fr); }
+      .gallery { grid-template-columns: repeat(3, 1fr); }
+      .reviews { grid-template-columns: repeat(2, 1fr); }
+      .pricing { grid-template-columns: 1fr; }
+      .addons { grid-template-columns: repeat(2, 1fr); }
+      .row { grid-template-columns: 1fr; }
+      .menu { display: none; }
+    }
+    @media (max-width: 460px) {
+      .cards { grid-template-columns: 1fr; }
+      .gallery { grid-template-columns: repeat(2, 1fr); }
+      .reviews { grid-template-columns: 1fr; }
+      .addons { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <div class="logo"><div class="logo-mark"></div> БАЛАГАН</div>
+      <nav class="menu">
+        <a href="#services">Услуги</a>
+        <a href="#faq">Вопросы</a>
+        <a href="#pricing">Прайс</a>
+        <a href="#contact">Контакты</a>
+        <a class="btn btn--primary" href="#contact">Получить консультацию</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="confetti" aria-hidden="true"></div>
+    <div class="container hero-grid">
+      <div>
+        <span class="tag">Организация детских праздников • г. Казань</span>
+        <h1>Праздники, которые дети вспоминают с улыбкой</h1>
+        <p>Аниматоры, шоу, мастер‑классы, тематические персонажи и пространство для веселья — соберём программу под ваш бюджет и возраст детей.</p>
+        <div class="hero-cta">
+          <a class="btn btn--primary" href="#pricing">Смотреть прайс</a>
+          <a class="btn btn--ghost" href="#services">Что мы делаем</a>
+        </div>
+        <div class="hero-card" style="max-width: 420px; margin-top: 26px;">
+          <strong>Подарок:</strong> бесплатный чек‑лист «Как подготовить квартиру к детскому празднику».
+        </div>
+      </div>
+      <div class="hero-art" role="img" aria-label="Детские персонажи и яркие костюмы на воздушном фоне"></div>
+    </div>
+  </section>
+
+  <section id="services" class="section">
+    <div class="container">
+      <h2>Мы — фанаты своего дела!</h2>
+      <p class="lead">Подберём подходящую программу для именинника: от тихого домашнего торжества до активной вечеринки на площадке. Ниже — краткий обзор наших направлений.</p>
+      <div class="cards" style="margin-top: 24px;">
+        <article class="card"><div class="thumb">оформление</div><h3>Оформление</h3><p>Фотозоны, шары, баннеры, гирлянды, тематический декор.</p></article>
+        <article class="card"><div class="thumb">аниматоры</div><h3>Аниматоры</h3><p>Любимые герои, интерактивы, конкурсы, мини‑квесты.</p></article>
+        <article class="card"><div class="thumb">мастер‑классы</div><h3>Мастер‑классы</h3><p>Слаймы, аквагрим, пряники‑раскраски, песочная анимация.</p></article>
+        <article class="card"><div class="thumb">шоу‑программы</div><h3>Шоу‑программы</h3><p>Мыльные пузыри, научное шоу, бумажное, неоновое и др.</p></article>
+        <article class="card"><div class="thumb">площадка</div><h3>Event‑пространство</h3><p>Поможем с выбором площадки и кейтерингом в Казани.</p></article>
+        <article class="card"><div class="thumb">Новый год</div><h3>Новогодние программы</h3><p>Дед Мороз и Снегурочка, корпоративы, утренники.</p></article>
+        <article class="card"><div class="thumb">фотосъёмка</div><h3>Фото и видео</h3><p>Профессиональная съёмка и быстрый монтаж ролика.</p></article>
+        <article class="card"><div class="thumb">под ключ</div><h3>«Под ключ»</h3><p>Полная организация праздника с заботой о деталях.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="section">
+    <div class="container">
+      <div class="faq">
+        <h2>В голове всё перепуталось?</h2>
+        <p class="lead">Ответим на популярные вопросы. Ещё сомневаетесь — просто напишите нам внизу страницы.</p>
+        <details open>
+          <summary>За какое время лучше бронировать аниматоров и площадку?</summary>
+          <p>Оптимально — за 2–3 недели. В «высокий сезон» (май, декабрь) — чем раньше, тем лучше.</p>
+        </details>
+        <details>
+          <summary>Сколько длится программа и на какой возраст она рассчитана?</summary>
+          <p>Базовые программы — 60–90 минут, адаптируем под возраст 3–12 лет и количество детей.</p>
+        </details>
+        <details>
+          <summary>Можно ли собрать индивидуальную программу?</summary>
+          <p>Конечно! Сообщите пожелания — соберём «под ключ»: сценарий, декор, торты, фото/видео.</p>
+        </details>
+        <details>
+          <summary>Как проходит оплата и есть ли договор?</summary>
+          <p>Работаем официально: договор, предоплата, чек. Без неожиданных доплат.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Красота в деталях</h2>
+      <p class="lead">Немного наших персонажей и костюмов. Ещё больше — по запросу в мессенджере.</p>
+      <div class="gallery" style="margin-top:16px;">
+        <img src="1.png" alt="Персонаж 1">
+        <img src="2.png" alt="Персонаж 2">
+        <img src="3.png" alt="Персонаж 3">
+        <img src="4.png" alt="Персонаж 4">
+        <img src="5.png" alt="Персонаж 5">
+        <img src="6.png" alt="Персонаж 6">
+        <img src="7.png" alt="Персонаж 7">
+        <img src="8.png" alt="Персонаж 8">
+        <img src="9.png" alt="Персонаж 9">
+        <img src="10.png" alt="Персонаж 10">
+        <img src="11.png" alt="Персонаж 11">
+        <img src="12.png" alt="Персонаж 12">
+        <img src="13.png" alt="Персонаж 13">
+        <img src="14.png" alt="Персонаж 14">
+        <img src="15.png" alt="Персонаж 15">
+        <img src="16.png" alt="Персонаж 16">
+        <img src="17.png" alt="Персонаж 17">
+        <img src="18.png" alt="Персонаж 18">
+        <img src="19.png" alt="Персонаж 19">
+        <img src="20.png" alt="Персонаж 20">
+        <img src="21.png" alt="Персонаж 21">
+        <img src="22.png" alt="Персонаж 22">
+        <img src="23.png" alt="Персонаж 23">
+        <img src="24.png" alt="Персонаж 24">
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>С любовью к детям, с заботой к родителям</h2>
+      <p class="lead">Скриншоты отзывов из чатов — как есть.</p>
+      <div class="reviews" style="margin-top: 18px;">
+        <div class="phone"><div class="screen">
+          <div class="bubble other">Спасибо за праздник! Дети в восторге 🎉</div>
+          <div class="bubble me">И вам спасибо за доверие 💙</div>
+          <div class="bubble other">Фото и видео супер, шары – космос!</div>
+        </div></div>
+        <div class="phone"><div class="screen">
+          <div class="bubble me">Подскажите, во сколько встречаемся?</div>
+          <div class="bubble other">К 14:00. Мы вас ждём 🙌</div>
+          <div class="bubble me">Будем ровно к двум!</div>
+        </div></div>
+        <div class="phone"><div class="screen">
+          <div class="bubble other">Именинница не хочет снимать корону 😄</div>
+          <div class="bubble me">Это победа! 😊</div>
+        </div></div>
+        <div class="phone"><div class="screen">
+          <div class="bubble other">Спасибо за организацию, всё чётко и без суеты.</div>
+          <div class="bubble me">Нам очень приятно!</div>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing" class="section">
+    <div class="container">
+      <h2>Наш прайс‑лист</h2>
+      <div class="pricing" style="margin-top: 16px;">
+        <article class="price-card">
+          <span class="pill">UNICORN PARTY</span>
+          <h3>Волшебный праздник</h3>
+          <ul>
+            <li>Аниматор 1,5 часа</li>
+            <li>Мини‑квест и интерактивы</li>
+            <li>Фотозона (мини)</li>
+          </ul>
+          <div class="price">от 25 900₽</div>
+          <a class="btn btn--primary" href="#contact">Выбрать тариф</a>
+        </article>
+        <article class="price-card">
+          <span class="pill">ECO PARTY</span>
+          <h3>Активная вечеринка</h3>
+          <ul>
+            <li>2 аниматора, 2 часа</li>
+            <li>Мастер‑класс (слаймы)</li>
+            <li>Декор шарами</li>
+          </ul>
+          <div class="price">от 29 900₽</div>
+          <a class="btn btn--primary" href="#contact">Выбрать тариф</a>
+        </article>
+        <article class="price-card">
+          <span class="pill">TIKTOK PARTY</span>
+          <h3>Танцы и тренды</h3>
+          <ul>
+            <li>Аниматор‑ведущий, 1,5 часа</li>
+            <li>Танцевальный баттл</li>
+            <li>Съёмка вертикального ролика</li>
+          </ul>
+          <div class="price">от 19 900₽</div>
+          <a class="btn btn--primary" href="#contact">Выбрать тариф</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Чем дополнить программу?</h2>
+      <div class="addons" style="margin-top: 12px;">
+        <div class="addon"><div class="ico"></div>Аквагрим<small>от 2 500₽</small></div>
+        <div class="addon"><div class="ico"></div>Мыльное шоу<small>от 4 900₽</small></div>
+        <div class="addon"><div class="ico"></div>Тесла шоу<small>от 6 900₽</small></div>
+        <div class="addon"><div class="ico"></div>Фотограф<small>от 3 500₽</small></div>
+        <div class="addon"><div class="ico"></div>Кэнди‑бар<small>от 7 500₽</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container video">
+      <h2>Посмотрите видео с праздников</h2>
+      <div class="frame">
+        <!-- Замените на ваш iframe YouTube, если нужно -->
+        <video controls poster="25.png">
+          <source src="" type="video/mp4" />
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section">
+    <div class="container contact">
+      <h2>Если у вас ещё остались вопросы?</h2>
+      <p class="lead">Заполните форму, и мы свяжемся в мессенджере.</p>
+      <form action="#" method="post">
+        <div class="row">
+          <input type="text" name="name" placeholder="Ваше имя" required>
+          <input type="tel" name="phone" placeholder="Телефон" inputmode="tel" required>
+          <select name="messenger" aria-label="Мессенджер">
+            <option value="tg">Telegram</option>
+            <option value="wa">WhatsApp</option>
+            <option value="vk">VK</option>
+          </select>
+        </div>
+        <div class="row" style="margin-top:12px;">
+          <textarea name="comment" rows="4" placeholder="Дата, возраст детей, пожелания"></textarea>
+        </div>
+        <div style="margin-top:14px; display:flex; gap:12px; align-items:center;">
+          <button class="btn btn--primary" type="submit">Отправить заявку</button>
+          <span class="muted" style="color:var(--muted); font-size:14px;">Нажимая кнопку, вы соглашаетесь с обработкой персональных данных</span>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container" style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between;">
+      <div>© 2025 «Балаган». Казань</div>
+      <div style="display:flex; gap:12px; align-items:center;">
+        <span class="pill">+7 (987) 267‑05‑07</span>
+        <a class="pill" href="#">Telegram</a>
+        <a class="pill" href="#">WhatsApp</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
